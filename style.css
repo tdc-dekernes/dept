@@ -166,6 +166,39 @@ nav.main .navdrop-m a.on:after{display:none}
 .note svg{display:none}
 .ph{background:#F8F9FA;border:1px dashed #D3DBE2;border-radius:8px;padding:18px;text-align:center;color:#6B7987;font-size:13px;font-weight:600}
 
+/* catalog / index */
+.idx-tools{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;box-shadow:0 1px 2px rgba(18,48,79,.05)}
+.idx-search{position:relative}
+.idx-search input{width:100%;font-family:inherit;font-size:14.5px;color:var(--ink);background:#F8F9FA;border:1px solid var(--line);border-radius:9px;padding:13px 44px 13px 16px;outline:none}
+.idx-search input:focus{border-color:#B9C7D3;background:#fff}
+.idx-search svg{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:#8B98A3}
+.idx-filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.idx-filters .lbl{font-size:12px;font-weight:700;color:#8B98A3;align-self:center;margin-inline-end:2px}
+.chip{font-family:inherit;font-size:12.5px;font-weight:700;color:#3A4A58;background:#F2F4F6;border:1px solid var(--line);border-radius:20px;padding:7px 14px;cursor:pointer;line-height:1}
+.chip:hover{border-color:#C9D3DC;color:var(--navy)}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.idx-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding-top:13px;border-top:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--muted)}
+.idx-meta b{color:var(--navy)}
+.idx-list{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+.it{display:flex;align-items:flex-start;gap:14px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:15px 18px;box-shadow:0 1px 2px rgba(18,48,79,.04)}
+.it:hover{border-color:#C9D3DC}
+.it-main{flex:1;min-width:0}
+.it-top{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.it h4{font-size:14.5px;font-weight:800;color:var(--navy);line-height:1.6}
+.it p{margin:3px 0 0;font-size:12.5px;color:var(--muted);line-height:1.8}
+.it-go{flex:0 0 auto;align-self:center;font-size:12px;font-weight:800;color:var(--navy);white-space:nowrap;display:flex;align-items:center;gap:5px}
+.it-go svg{width:13px;height:13px;color:#9AA6B1}
+.it.off{background:#FAFBFC;border-style:dashed}
+.it.off .it-go{color:#8B98A3}
+.idx-empty{display:none;text-align:center;padding:34px 18px;background:#fff;border:1px dashed #D3DBE2;border-radius:10px;color:#6B7987;font-size:13.5px;font-weight:600;margin-top:18px}
+.idx-empty.show{display:block}
+.b-cat{background:#EEF2F5;color:var(--navy);border:1px solid #DDE5EB}
+.b-sub{background:#F8F6F0;color:#6B5220;border:1px solid #EDE4D2}
+.idx-banner{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-top:0;box-shadow:0 1px 2px rgba(18,48,79,.05)}
+.idx-banner .t{font-size:14px;font-weight:800;color:var(--navy)}
+.idx-banner .t span{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-top:3px}
+.idx-banner .go{flex:0 0 auto;background:var(--navy);color:#fff;font-size:12.5px;font-weight:700;padding:10px 16px;border-radius:8px;white-space:nowrap}
+
 /* steps */
 .steps{display:grid;gap:14px}
 .step{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start;box-shadow:0 1px 2px rgba(18,48,79,.05)}
@@ -279,6 +312,17 @@ footer.site .wrap{padding-top:40px;padding-bottom:0}
   .step h4{font-size:13.5px}
   .step p{font-size:11.8px}
   .tbl th,.tbl td{padding:9px 10px;font-size:11.5px}
+  .idx-tools{padding:14px 13px;border-radius:9px}
+  .idx-search input{font-size:13px;padding:11px 40px 11px 13px}
+  .idx-search svg{width:16px;height:16px}
+  .idx-filters{gap:6px;margin-top:11px}
+  .chip{font-size:11.5px;padding:6px 11px}
+  .idx-meta{font-size:11.5px;margin-top:11px;padding-top:11px}
+  .idx-list{gap:8px;margin-top:13px}
+  .it{padding:12px 13px;border-radius:9px;gap:9px}
+  .it h4{font-size:12.8px}
+  .it p{font-size:11.2px;line-height:1.75}
+  .it-go{font-size:11px}
   .trust{margin-top:22px;padding:13px;gap:9px;display:grid;grid-template-columns:1fr 1fr;border-radius:9px}
   .trust .t{font-size:11px}
   .trust .t svg{width:14px;height:14px}

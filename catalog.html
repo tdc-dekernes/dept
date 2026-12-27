@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بوابة الطالب — قسم التطوير التكنولوجي</title>
+<meta name="description" content="قسم التطوير التكنولوجي — إدارة دكرنس التعليمية">
+<link rel="icon" href="dept.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <div class="l">
+    <span>وزارة التربية والتعليم والتعليم الفني</span>
+    <span class="dot"></span>
+    <span>مديرية التربية والتعليم بالدقهلية</span>
+  </div>
+  <div class="r">
+    <b>قسم التطوير التكنولوجي</b>
+    <span class="dot"></span>
+    <span>إدارة دكرنس التعليمية</span>
+  </div>
+</div></div>
+
+<header class="site">
+  
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img src="dept.jpg" alt="شعار قسم التطوير التكنولوجي">
+      <div>
+        <h1>قسم التطوير التكنولوجي</h1>
+        <div class="bsub">إدارة دكرنس التعليمية</div>
+      </div>
+    </a>
+        <nav class="main">
+      <a href="index.html">الرئيسية</a>
+      <a href="index.html#gates">البوابات</a>
+      <div class="navdrop">
+        <a href="students.html" class="navdrop-t on">الطالب <svg class="chev" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></a>
+        <div class="navdrop-m">
+          <div class="panel">
+            <a href="catalog.html" class="on">الفهرس</a>
+            <a href="initiative.html">المبادرات</a>
+            <a href="students.html#compete">المسابقات</a>
+            <a href="quizzes.html">الكويزات</a>
+            <a href="resources.html">المذكرات</a>
+            <a href="videos.html">الفيديوهات</a>
+          </div>
+        </div>
+      </div>
+      <a href="about.html">عن القسم</a>
+      <a href="contact.html">تواصل</a>
+    </nav>
+    <a class="btn-cta" href="initiative.html">سجّل في المبادرة</a>
+    <div class="burger" onclick="document.getElementById('mnav').classList.toggle('open')">القائمة</div>
+  </div>
+</header>
+<div class="mnav" id="mnav">
+    <a href="index.html">الرئيسية</a>
+    <a href="index.html#gates">البوابات</a>
+    <a href="students.html" class="mgroup on">الطالب</a>
+    <div class="mgroup-links">
+      <a href="catalog.html" class="on">الفهرس</a>
+      <a href="initiative.html">المبادرات</a>
+      <a href="students.html#compete">المسابقات</a>
+      <a href="quizzes.html">الكويزات</a>
+      <a href="resources.html">المذكرات</a>
+      <a href="videos.html">الفيديوهات</a>
+    </div>
+    <a href="about.html">عن القسم</a>
+    <a href="contact.html">تواصل</a>
+</div>
+
+<section class="phead">
+  <div class="wrap">
+    <div class="phead-top">
+      <div class="crumbs"><a href="index.html">الرئيسية</a><span>/</span><span>فهرس المحتوى</span></div>
+      <a class="back" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>رجوع للرئيسية</a>
+    </div>
+    <h1>فهرس المحتوى</h1>
+    <p>كل حاجة على الموقع في مكان واحد: ابحث بالكلمة، أو فلتر بالتصنيف أو بالمادة.</p>
+    <div class="ico"></div>
+  </div>
+</section>
+<div class="wrap">
+  <section class="section" id="catalog">
+    <div class="idx-tools">
+      <div class="idx-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="search" id="q" placeholder="ابحث… مثال: كويز العلوم، مذكرة العربي، مسار الشبكات" aria-label="ابحث في الفهرس">
+      </div>
+      <div class="idx-filters" id="cats"><span class="lbl">التصنيف</span></div>
+      <div class="idx-filters" id="subs"><span class="lbl">المادة</span></div>
+      <div class="idx-meta">
+        <span>بيظهر <b id="shown">0</b> من <b id="total">0</b> عنصر</span>
+        <span>الترتيب: التصنيف ثم المادة</span>
+      </div>
+    </div>
+    <div class="idx-list" id="list"></div>
+    <div class="idx-empty" id="empty">مفيش نتائج مطابقة. جرّب كلمة تانية أو شيل الفلاتر.</div>
+  </section>
+</div>
+
+<script>
+var ITEMS=[
+  {t:'مبادرة مليون رخصة دولية',d:'التسجيل والمواد والامتحان — مجانًا لطلاب الإعدادي والثانوي.',c:'مبادرات',s:'المبادرة',u:'initiative.html'},
+  {t:'خطوات التسجيل والامتحان بالصور',d:'من الفورم لأكاديمية سيسكو للامتحان، خطوة بخطوة.',c:'مبادرات',s:'المبادرة',u:'https://tdc-dekernes.github.io/netacad-quiz/steps.html'},
+  {t:'أكاديمية سيسكو (NetAcad)',d:'الدخول على الأكاديمية بحسابك وكمّل الموديولات المطلوبة.',c:'مبادرات',s:'المبادرة',u:'https://www.netacad.com/'},
+  {t:'المسابقات',d:'مسابقات القسم والوزارة اللي بيشارك فيها طلاب الإدارة — تُضاف بعد اعتمادها.',c:'مسابقات',s:'عام',u:'students.html#compete'},
+  {t:'الأنشطة',d:'أنشطة القسم والفعاليات داخل المدارس — تُضاف بعد اعتمادها.',c:'مسابقات',s:'عام',u:'students.html#compete'},
+  {t:'كويز اللغة العربية',d:'٢٠٩ أسئلة — نتيجة فورية ومراجعة الإجابات.',c:'كويزات',s:'اللغة العربية',u:'https://tdc-dekernes.github.io/arabic-quiz/'},
+  {t:'كويز اللغة الإنجليزية',d:'٢٦٣ سؤالًا — نتيجة فورية ومراجعة الإجابات.',c:'كويزات',s:'اللغة الإنجليزية',u:'https://tdc-dekernes.github.io/english-quiz/'},
+  {t:'كويز العلوم',d:'١٩٨ سؤالًا — نتيجة فورية ومراجعة الإجابات.',c:'كويزات',s:'العلوم',u:'https://tdc-dekernes.github.io/science-quiz/'},
+  {t:'كويز الدراسات الاجتماعية',d:'٢٠٠ سؤال — نتيجة فورية ومراجعة الإجابات.',c:'كويزات',s:'الدراسات الاجتماعية',u:'https://tdc-dekernes.github.io/social-quiz/'},
+  {t:'كويز الرياضيات',d:'١٩١ سؤالًا — نتيجة فورية ومراجعة الإجابات.',c:'كويزات',s:'الرياضيات',u:'https://tdc-dekernes.github.io/math-quiz/'},
+  {t:'كويز مسار الشبكات — Networking Basics',d:'المسار كامل: ٤٠ سؤالًا عشوائيًا في كل محاولة، والنجاح ٢٨/٤٠.',c:'كويزات',s:'المبادرة',u:'https://tdc-dekernes.github.io/netacad-quiz/quiz-networking.html'},
+  {t:'كويز مسار الأمن السيبراني — Introduction to Cybersecurity',d:'٤٠ سؤالًا عشوائيًا في كل محاولة، والنجاح ٢٨/٤٠.',c:'كويزات',s:'المبادرة',u:'https://tdc-dekernes.github.io/netacad-quiz/quiz-cyber.html'},
+  {t:'كويز مسار تحليل البيانات — Data Analytics Essentials',d:'٤٠ سؤالًا عشوائيًا في كل محاولة، والنجاح ٢٨/٤٠.',c:'كويزات',s:'المبادرة',u:'https://tdc-dekernes.github.io/netacad-quiz/quiz-data.html'},
+  {t:'كويز مسار الدعم الفني — IT Customer Support Basics',d:'٤٠ سؤالًا عشوائيًا في كل محاولة، والنجاح ٢٨/٤٠.',c:'كويزات',s:'المبادرة',u:'https://tdc-dekernes.github.io/netacad-quiz/quiz-support.html'},
+  {t:'كويز الموديول الأول — Networking Basics',d:'٤٠ سؤالًا عشوائيًا في كل محاولة، والنجاح ٢٨/٤٠.',c:'كويزات',s:'المبادرة',u:'https://tdc-dekernes.github.io/netacad-quiz/quiz.html'},
+  {t:'كويز الموديول الثاني — Networking Basics',d:'٤٠ سؤالًا عشوائيًا في كل محاولة، والنجاح ٢٨/٤٠.',c:'كويزات',s:'المبادرة',u:'https://tdc-dekernes.github.io/netacad-quiz/quiz2.html'},
+  {t:'كويز الموديول الثالث — Networking Basics',d:'شبكات لاسلكية وأجهزة محمولة — ٤٠ سؤالًا في كل محاولة.',c:'كويزات',s:'المبادرة',u:'https://tdc-dekernes.github.io/netacad-quiz/quiz3.html'},
+  {t:'كويز الموديول الرابع — Networking Basics',d:'Build a Home Network — ٤٠ سؤالًا في كل محاولة.',c:'كويزات',s:'المبادرة',u:'https://tdc-dekernes.github.io/netacad-quiz/quiz4.html'},
+  {t:'مذكرة اللغة العربية — الوحدة الأولى',d:'ملف مراجعة الوحدة الأولى على درايف.',c:'مذكرات',s:'اللغة العربية',u:'https://drive.google.com/file/d/18fowKqIuBorW1sDI8YUsGoEIQYLh4oJo/view'},
+  {t:'مذكرة اللغة العربية — الوحدة الثانية',d:'ملف مراجعة الوحدة الثانية على درايف.',c:'مذكرات',s:'اللغة العربية',u:'https://drive.google.com/file/d/1gAawHyE3c4oPuXnuT1xAA8o9Q5SbKUiV/view'},
+  {t:'مذكرة اللغة العربية — الوحدة الثالثة',d:'ملف مراجعة الوحدة الثالثة على درايف.',c:'مذكرات',s:'اللغة العربية',u:'https://drive.google.com/file/d/1J-Pz2NMgWY73jPCbS_3XOGDnN1go9e8y/view'},
+  {t:'نماذج الوزارة الاسترشادية — اللغة العربية',d:'نماذج الوزارة لمادة اللغة العربية.',c:'مذكرات',s:'اللغة العربية',u:'https://drive.google.com/file/d/1qfhkJjz9lP7PLr4a8hSvAo1QWuSUpBKj/view'},
+  {t:'مذكرة اللغة الإنجليزية — الترم الأول',d:'ملف مراجعة الترم الأول على درايف.',c:'مذكرات',s:'اللغة الإنجليزية',u:'https://drive.google.com/file/d/1VHNjlS1ElLIgkfy8KkgkzxPNeeXAp088/view'},
+  {t:'مذكرة العلوم — الترم الأول',d:'ملف مراجعة الترم الأول على درايف.',c:'مذكرات',s:'العلوم',u:'https://drive.google.com/file/d/1YzRsRDTzbXjwGRsAaP1xWUCffQezFh1O/view'},
+  {t:'مذكرة الدراسات الاجتماعية — الترم الأول',d:'ملف مراجعة الترم الأول على درايف.',c:'مذكرات',s:'الدراسات الاجتماعية',u:'https://drive.google.com/file/d/1L7m8vTRC5mztcTYuuuD5--tttwsyQD7y/view'},
+  {t:'فيديوهات شرح الوحدات — العلوم',d:'٤ وحدات — على فولدر القسم على درايف.',c:'فيديوهات',s:'العلوم',u:'https://drive.google.com/drive/folders/1sGv0maVfXOQNl-F5WGcY_AiPX3woTmEE'},
+  {t:'فيديوهات شرح الوحدات — الدراسات الاجتماعية',d:'٤ وحدات — على فولدر القسم على درايف.',c:'فيديوهات',s:'الدراسات الاجتماعية',u:'https://drive.google.com/drive/folders/1U331YHBHrNrH6fOLw0meQQYamVb0hhiT'},
+  {t:'فيديوهات شرح الوحدات — اللغة العربية',d:'٣ وحدات — على فولدر القسم على درايف.',c:'فيديوهات',s:'اللغة العربية',u:'https://drive.google.com/drive/folders/1Z_71UYAYMeoAioA_0qLIUTsnWcUW2UR4'},
+  {t:'فيديوهات المبادرة — شرح الكويز + ترويجي',d:'فيديوهات شرح كويزات الموديولات والترويج للمبادرة.',c:'فيديوهات',s:'المبادرة',u:'https://drive.google.com/drive/folders/1WEldwhAJTs5EuI5ZnkkzwUOO5cgcxMoC'},
+  {t:'فيديوهات ترويجية للمبادرة',d:'فيديوهات التعريف بالمبادرة.',c:'فيديوهات',s:'المبادرة',u:'https://drive.google.com/drive/folders/1mUm92Z0r1QJe-8ESb1pKau1Fc8Xta7oh'},
+  {t:'مذكرات وبنوك أسئلة موديولات الشبكات',d:'لكل موديول: مذكرة مراجعة بالعربي، بنك أسئلة بالعربي، وبنك بالإنجليزي.',c:'مواد دراسية',s:'المبادرة',u:'https://tdc-dekernes.github.io/netacad-quiz/'},
+  {t:'صفحة المذكرات وبنوك الأسئلة — المواد الخمسة',d:'مكان ملفات المراجعة ونماذج الوزارة للمواد الخمسة.',c:'مواد دراسية',s:'عام',u:'resources.html'},
+  {t:'بنوك الأسئلة للمواد الخمسة',d:'قيد الرفع — تُضاف أول ما تكون جاهزة.',c:'مواد دراسية',s:'عام',u:''}
+];
+
+var AR='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>';
+var CATS=['مبادرات','مسابقات','كويزات','مذكرات','فيديوهات','مواد دراسية'];
+var SUBS=['اللغة العربية','اللغة الإنجليزية','العلوم','الدراسات الاجتماعية','الرياضيات','المبادرة','عام'];
+var state={q:'',c:'الكل',s:'الكل'};
+
+function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]})}
+function norm(s){return (s||'').replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase()}
+function chipRow(el,label,values,key){
+  var html='<span class="lbl">'+label+'</span>';
+  var all=document.createElement('button');
+  html+='<button class="chip'+(state[key]==='الكل'?' on':'')+'" data-k="'+key+'" data-v="الكل">الكل</button>';
+  values.forEach(function(v){
+    html+='<button class="chip'+(state[key]===v?' on':'')+'" data-k="'+key+'" data-v="'+v+'">'+v+'</button>';
+  });
+  el.innerHTML=html;
+}
+function buildChips(){
+  chipRow(document.getElementById('cats'),'التصنيف',CATS,'c');
+  chipRow(document.getElementById('subs'),'المادة',SUBS,'s');
+  document.querySelectorAll('.chip').forEach(function(b){
+    b.addEventListener('click',function(){state[b.dataset.k]=b.dataset.v;buildChips();render();});
+  });
+}
+function render(){
+  var q=norm(state.q);
+  var out=ITEMS.map(function(o,i){o._i=i;return o;}).filter(function(o){
+    if(state.c!=='الكل'&&o.c!==state.c)return false;
+    if(state.s!=='الكل'&&o.s!==state.s)return false;
+    if(q&&norm(o.t+' '+o.d+' '+o.c+' '+o.s).indexOf(q)===-1)return false;
+    return true;
+  });
+  out.sort(function(a,b){
+    var d=CATS.indexOf(a.c)-CATS.indexOf(b.c); if(d)return d;
+    d=SUBS.indexOf(a.s)-SUBS.indexOf(b.s); if(d)return d;
+    return a._i-b._i;
+  });
+  var html=out.map(function(o){
+    var tags='<span class="badge b-cat">'+o.c+'</span><span class="badge b-sub">'+o.s+'</span>';
+    var main='<div class="it-main"><div class="it-top">'+tags+'</div><h4>'+o.t+'</h4><p>'+o.d+'</p></div>';
+    if(o.u){
+      return '<a class="it" href="'+o.u+'">'+main+'<span class="it-go">افتح '+AR+'</span></a>';
+    }
+    return '<div class="it off">'+main+'<span class="it-go">قيد الإضافة</span></div>';
+  }).join('');
+  document.getElementById('list').innerHTML=html;
+  document.getElementById('shown').textContent=ar(out.length);
+  document.getElementById('total').textContent=ar(ITEMS.length);
+  document.getElementById('empty').className='idx-empty'+(out.length?'':' show');
+}
+document.getElementById('q').addEventListener('input',function(e){state.q=e.target.value;render();});
+buildChips();render();
+</script>
+
+<footer class="site">
+  
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fabout">
+        <div class="fbrand">
+          <img src="dept.jpg" alt="شعار القسم">
+          <div><b>قسم التطوير التكنولوجي</b><span>إدارة دكرنس التعليمية</span></div>
+        </div>
+        <p>القسم مسؤول عن دعم العملية التعليمية بالتكنولوجيا: تدريب المعلمين، مبادرات الرخصة الدولية، وإنتاج المواد الرقمية للطلاب.</p>
+        <div class="chief">رئيس القسم: أ. أحمد شحاته</div>
+      </div>
+      <div class="fcol">
+        <h5>روابط سريعة</h5>
+        <a href="index.html">الرئيسية</a>
+        <a href="about.html">عن القسم</a>
+        <a href="initiative.html">مبادرة مليون رخصة</a>
+        <a href="quizzes.html">الكويزات</a>
+      </div>
+      <div class="fcol">
+        <h5>البوابات</h5>
+        <a href="students.html">بوابة الطالب</a>
+        <a href="teachers.html">بوابة المعلم</a>
+        <a href="halls.html">بوابة مسؤول القاعات</a>
+        <a href="parents.html">بوابة ولي الأمر</a>
+      </div>
+      <div class="fcol">
+        <h5>تواصل معنا</h5>
+        <div class="row"><span>صفحة القسم على فيسبوك</span></div>
+        <div class="row"><span>واتساب القسم</span></div>
+        <div class="row"><span>البريد الرسمي للقسم</span></div>
+      </div>
+          <div class="fcol fq">
+        <h5>تابعنا</h5>
+        <a class="qr" href="https://www.facebook.com/tdc.dikirnis" target="_blank" rel="noopener" aria-label="صفحة القسم على فيسبوك">
+          <img src="qr-page.png" alt="كود QR لصفحة قسم التطوير التكنولوجي على فيسبوك" width="132" height="132" loading="lazy">
+        </a>
+        <div class="qrt">امسح الكود لمتابعة صفحة القسم</div>
+      </div>
+</div>
+    <div class="fbar">
+      <span>© ٢٠٢٦ <b>قسم التطوير التكنولوجي</b> — إدارة دكرنس التعليمية</span>
+      <span>مديرية التربية والتعليم بالدقهلية · وزارة التربية والتعليم والتعليم الفني</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener('click',function(e){
+    var t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});document.getElementById('mnav').classList.remove('open');}
+  });
+});
+</script>
+</body>
+</html>
