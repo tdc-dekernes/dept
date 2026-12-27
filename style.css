@@ -417,3 +417,9 @@ footer.site .wrap{padding-top:40px;padding-bottom:0}
   .hero .sitename{font-size:13px;margin-top:20px;padding-top:14px}
   .hero .sitename:before{width:20px;height:2px;margin-inline-end:7px}
 }
+
+/* single card: centered and readable instead of leaving a hole */
+.cards.one{grid-template-columns:minmax(0,620px);justify-content:center}
+@media(max-width:820px){
+  .cards.one{grid-template-columns:1fr}
+}
