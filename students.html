@@ -74,29 +74,18 @@
 </section>
 <div class="wrap">
   <section class="section" id="pick">
-    <div class="shead"><h3>اختار المرحلة والصف</h3><p>خطوتين: المرحلة الأول، وبعدها الصف</p></div>
-    <div class="pick">
-      <div class="pick-step">
-        <span class="pick-n">١</span>
-        <div class="pick-body">
-          <div class="pick-t">المرحلة</div>
-          <div class="chips" id="stageChips"></div>
-        </div>
-      </div>
-      <div class="pick-step">
-        <span class="pick-n">٢</span>
-        <div class="pick-body">
-          <div class="pick-t">الصف</div>
-          <div class="chips" id="gradeChips"></div>
-        </div>
-      </div>
+    <div class="shead"><h3>اختار المرحلة والصف والترم</h3><p>تلات اختيارات: المرحلة، بعدها الصف، بعدها الترم</p></div>
+    <div class="selbar">
+      <div class="sel"><label for="stSel">المرحلة</label><select id="stSel" aria-label="المرحلة"></select></div>
+      <div class="sel"><label for="grSel">الصف</label><select id="grSel" aria-label="الصف"></select></div>
+      <div class="sel"><label for="trSel">الترم</label><select id="trSel" aria-label="الترم"></select></div>
     </div>
   </section>
 
   <div id="gradeEmpty" class="grade-empty">
     <span class="ge-badge">قريبًا</span>
     <h4 id="geTitle"></h4>
-    <p>محتوى الصف ده قيد الإعداد. المتاح حاليًا على الموقع: الصف الثالث الإعدادي — الترم الأول.</p>
+    <p>محتوى الاختيار ده قيد الإعداد. المتاح حاليًا على الموقع: الصف الثالث الإعدادي — الترم الأول.</p>
     <button type="button" class="btn-ghost" id="geGo">افتح محتوى الثالث الإعدادي</button>
   </div>
 
@@ -268,29 +257,31 @@ document.querySelectorAll('a[href^="#"]').forEach(function(a){
 
 <script>
 var STAGES=[{k:'إعدادي',g:['الأول','الثاني','الثالث']},{k:'ابتدائي',g:['الأول','الثاني','الثالث','الرابع','الخامس','السادس']},{k:'ثانوي',g:['الأول','الثاني','الثالث']}];
-var sel={stage:'إعدادي',grade:'الثالث'};
-function hasContent(){return sel.stage==='إعدادي'&&sel.grade==='الثالث';}
+var TERMS=['الترم الأول','الترم الثاني'];
+var sel={st:'إعدادي',gr:'الثالث',tr:'الترم الأول'};
+function hasContent(){return sel.st==='إعدادي'&&sel.gr==='الثالث'&&sel.tr==='الترم الأول';}
+function buildSels(){
+  document.getElementById('stSel').innerHTML=STAGES.map(function(o){return '<option'+(o.k===sel.st?' selected':'')+'>'+o.k+'</option>';}).join('');
+  var gs=STAGES.filter(function(o){return o.k===sel.st;})[0].g;
+  if(gs.indexOf(sel.gr)===-1)sel.gr=gs[0];
+  document.getElementById('grSel').innerHTML=gs.map(function(g){return '<option'+(g===sel.gr?' selected':'')+'>'+g+'</option>';}).join('');
+  document.getElementById('trSel').innerHTML=TERMS.map(function(t){return '<option'+(t===sel.tr?' selected':'')+'>'+t+'</option>';}).join('');
+}
 function renderPick(){
-  var sc=document.getElementById('stageChips');
-  sc.innerHTML=STAGES.map(function(o){return '<button type="button" class="chip'+(o.k===sel.stage?' on':'')+'" data-stage="'+o.k+'">'+o.k+'</button>';}).join('');
-  var grades=STAGES.filter(function(o){return o.k===sel.stage;})[0].g;
-  var gc=document.getElementById('gradeChips');
-  gc.innerHTML=grades.map(function(g){
-    var soon=!(sel.stage==='إعدادي'&&g==='الثالث');
-    return '<button type="button" class="chip'+(g===sel.grade?' on':'')+'" data-grade="'+g+'">'+g+(soon?' <span class="chip-soon">قريبًا</span>':'')+'</button>';
-  }).join('');
-  sc.querySelectorAll('[data-stage]').forEach(function(b){b.addEventListener('click',function(){
-    sel.stage=b.dataset.stage;
-    var gs=STAGES.filter(function(o){return o.k===sel.stage;})[0].g;
-    if(gs.indexOf(sel.grade)===-1)sel.grade=gs[0];
-    renderPick();
-  });});
-  gc.querySelectorAll('[data-grade]').forEach(function(b){b.addEventListener('click',function(){sel.grade=b.dataset.grade;renderPick();});});
+  buildSels();
   var content=document.getElementById('gradeContent'), empty=document.getElementById('gradeEmpty');
   if(hasContent()){content.style.display='';empty.style.display='none';}
-  else{content.style.display='none';empty.style.display='block';document.getElementById('geTitle').textContent=sel.stage+' — '+sel.grade;}
+  else{content.style.display='none';empty.style.display='block';document.getElementById('geTitle').textContent=sel.st+' — '+sel.gr+' — '+sel.tr;}
 }
-document.getElementById('geGo').addEventListener('click',function(){sel.stage='إعدادي';sel.grade='الثالث';renderPick();window.scrollTo({top:0,behavior:'smooth'});});
+['stSel','grSel','trSel'].forEach(function(id){
+  document.getElementById(id).addEventListener('change',function(e){
+    if(id==='stSel')sel.st=e.target.value;
+    if(id==='grSel')sel.gr=e.target.value;
+    if(id==='trSel')sel.tr=e.target.value;
+    renderPick();
+  });
+});
+document.getElementById('geGo').addEventListener('click',function(){sel.st='إعدادي';sel.gr='الثالث';sel.tr='الترم الأول';renderPick();window.scrollTo({top:0,behavior:'smooth'});});
 renderPick();
 </script>
 </body>

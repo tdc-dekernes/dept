@@ -68,12 +68,17 @@
       <a class="back" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>رجوع للرئيسية</a>
     </div>
     <h1>فهرس المحتوى</h1>
-    <p>كل حاجة على الموقع في مكان واحد: ابحث بالكلمة، أو فلتر بالتصنيف أو بالمادة.</p>
+    <p>اختار المرحلة والصف والترم، وبعدها ابحث بالكلمة أو فلتر بالتصنيف.</p>
     <div class="ico"></div>
   </div>
 </section>
 <div class="wrap">
   <section class="section" id="catalog">
+    <div class="selbar">
+      <div class="sel"><label for="stSel">المرحلة</label><select id="stSel" aria-label="المرحلة"></select></div>
+      <div class="sel"><label for="grSel">الصف</label><select id="grSel" aria-label="الصف"></select></div>
+      <div class="sel"><label for="trSel">الترم</label><select id="trSel" aria-label="الترم"></select></div>
+    </div>
     <div class="idx-tools">
       <div class="idx-search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -132,12 +137,24 @@ var AR='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="curr
 var CATS=['مبادرات','مسابقات','كويزات','مذكرات','فيديوهات','مواد دراسية'];
 var SUBS=['اللغة العربية','اللغة الإنجليزية','العلوم','الدراسات الاجتماعية','الرياضيات','المبادرة','عام'];
 var state={q:'',c:'الكل',s:'الكل'};
+var STAGES=[{k:'إعدادي',g:['الأول','الثاني','الثالث']},{k:'ابتدائي',g:['الأول','الثاني','الثالث','الرابع','الخامس','السادس']},{k:'ثانوي',g:['الأول','الثاني','الثالث']}];
+var TERMS=['الترم الأول','الترم الثاني'];
+var sel={st:'إعدادي',gr:'الثالث',tr:'الترم الأول'};
 
 function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]})}
 function norm(s){return (s||'').replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase()}
+function isAll(o){return o.c==='مبادرات'||o.c==='مسابقات'||o.s==='المبادرة';}
+function hasGraded(){return sel.st==='إعدادي'&&sel.gr==='الثالث'&&sel.tr==='الترم الأول';}
+function selLabel(){return sel.st+' — '+sel.gr+' — '+sel.tr;}
+function buildSels(){
+  document.getElementById('stSel').innerHTML=STAGES.map(function(o){return '<option'+(o.k===sel.st?' selected':'')+'>'+o.k+'</option>';}).join('');
+  var gs=STAGES.filter(function(o){return o.k===sel.st;})[0].g;
+  if(gs.indexOf(sel.gr)===-1)sel.gr=gs[0];
+  document.getElementById('grSel').innerHTML=gs.map(function(g){return '<option'+(g===sel.gr?' selected':'')+'>'+g+'</option>';}).join('');
+  document.getElementById('trSel').innerHTML=TERMS.map(function(t){return '<option'+(t===sel.tr?' selected':'')+'>'+t+'</option>';}).join('');
+}
 function chipRow(el,label,values,key){
   var html='<span class="lbl">'+label+'</span>';
-  var all=document.createElement('button');
   html+='<button class="chip'+(state[key]==='الكل'?' on':'')+'" data-k="'+key+'" data-v="الكل">الكل</button>';
   values.forEach(function(v){
     html+='<button class="chip'+(state[key]===v?' on':'')+'" data-k="'+key+'" data-v="'+v+'">'+v+'</button>';
@@ -150,6 +167,14 @@ function buildChips(){
   document.querySelectorAll('.chip').forEach(function(b){
     b.addEventListener('click',function(){state[b.dataset.k]=b.dataset.v;buildChips();render();});
   });
+}
+function card(o){
+  var tags='<span class="badge b-cat">'+o.c+'</span><span class="badge b-sub">'+o.s+'</span>';
+  var main='<div class="it-main"><div class="it-top">'+tags+'</div><h4>'+o.t+'</h4><p>'+o.d+'</p></div>';
+  if(o.u){
+    return '<a class="it" href="'+o.u+'">'+main+'<span class="it-go">افتح '+AR+'</span></a>';
+  }
+  return '<div class="it off">'+main+'<span class="it-go">قيد الإضافة</span></div>';
 }
 function render(){
   var q=norm(state.q);
@@ -164,21 +189,29 @@ function render(){
     d=SUBS.indexOf(a.s)-SUBS.indexOf(b.s); if(d)return d;
     return a._i-b._i;
   });
-  var html=out.map(function(o){
-    var tags='<span class="badge b-cat">'+o.c+'</span><span class="badge b-sub">'+o.s+'</span>';
-    var main='<div class="it-main"><div class="it-top">'+tags+'</div><h4>'+o.t+'</h4><p>'+o.d+'</p></div>';
-    if(o.u){
-      return '<a class="it" href="'+o.u+'">'+main+'<span class="it-go">افتح '+AR+'</span></a>';
-    }
-    return '<div class="it off">'+main+'<span class="it-go">قيد الإضافة</span></div>';
-  }).join('');
+  var always=out.filter(isAll), graded=out.filter(function(o){return !isAll(o);});
+  var html='',shown=0;
+  if(always.length){html+='<div class="grp-h">متاح لكل المراحل والصفوف</div>'+always.map(card).join('');shown+=always.length;}
+  if(hasGraded()){
+    if(graded.length){html+='<div class="grp-h">محتوى '+selLabel()+'</div>'+graded.map(card).join('');shown+=graded.length;}
+  }else{
+    html+='<div class="grp-h">محتوى '+selLabel()+'</div><div class="soon">المحتوى قيد الإعداد — هيظهر هنا أول ما يكون جاهز</div>';
+  }
   document.getElementById('list').innerHTML=html;
-  document.getElementById('shown').textContent=ar(out.length);
+  document.getElementById('shown').textContent=ar(shown);
   document.getElementById('total').textContent=ar(ITEMS.length);
-  document.getElementById('empty').className='idx-empty'+(out.length?'':' show');
+  document.getElementById('empty').className='idx-empty'+(shown?'':' show');
 }
 document.getElementById('q').addEventListener('input',function(e){state.q=e.target.value;render();});
-buildChips();render();
+['stSel','grSel','trSel'].forEach(function(id){
+  document.getElementById(id).addEventListener('change',function(e){
+    if(id==='stSel'){sel.st=e.target.value;}
+    if(id==='grSel'){sel.gr=e.target.value;}
+    if(id==='trSel'){sel.tr=e.target.value;}
+    buildSels();render();
+  });
+});
+buildSels();buildChips();render();
 </script>
 
 <footer class="site">

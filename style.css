@@ -376,3 +376,19 @@ footer.site .wrap{padding-top:40px;padding-bottom:0}
   .fcol .qrt{font-size:11px}
   .fbar{flex-direction:column;align-items:flex-start;gap:4px;font-size:10px;padding:12px 0 16px;line-height:1.7}
 }
+
+/* ===== اختيار المرحلة / الصف / الترم ===== */
+.selbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.sel{display:flex;flex-direction:column;gap:6px}
+.sel label{font-size:12px;font-weight:800;color:#6B7987}
+.sel select{width:100%;font-family:inherit;font-size:14px;font-weight:800;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:9px;padding:11px 12px 11px 34px;appearance:none;-webkit-appearance:none;outline:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B7987' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>");background-repeat:no-repeat;background-position:left 12px center;background-size:11px;cursor:pointer}
+.sel select:focus{border-color:#B9C7D3;box-shadow:0 0 0 3px rgba(18,48,79,.06)}
+.grp-h{font-size:13px;font-weight:800;color:var(--navy);margin:22px 0 10px;padding-inline-start:10px;border-inline-start:4px solid var(--gold)}
+.soon{background:#fff;border:1px dashed #D3DBE2;border-radius:10px;padding:26px 18px;text-align:center;color:#6B7987;font-size:13.5px;font-weight:700}
+@media(max-width:640px){
+  .selbar{grid-template-columns:1fr 1fr;gap:9px}
+  .sel:nth-child(3){grid-column:1/-1}
+  .sel select{font-size:13px;padding:10px 11px 10px 30px;background-position:left 10px center}
+  .grp-h{font-size:12.5px;margin:16px 0 8px}
+  .soon{padding:20px 14px;font-size:12.5px}
+}
