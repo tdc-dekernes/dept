@@ -13,35 +13,15 @@
 </head>
 <body>
 
-<header class="site">
-  
+<header class="mast">
   <div class="wrap">
     <a class="brand" href="index.html" aria-label="إدارة دكرنس التعليمية - قسم التطوير التكنولوجي">
+      <span class="bname"><b>إدارة دكرنس التعليمية</b><i>قسم التطوير التكنولوجي</i></span>
       <img src="dept.jpg" alt="شعار قسم التطوير التكنولوجي">
     </a>
-        <nav class="main">
-      <a href="index.html">الرئيسية</a>
-      <a href="index.html#gates">البوابات</a>
-      <div class="navdrop">
-        <a href="students.html" class="navdrop-t on">الطالب <svg class="chev" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></a>
-        <div class="navdrop-m">
-          <div class="panel">
-            <a href="catalog.html">الفهرس</a>
-            <a href="initiative.html">المبادرات</a>
-            <a href="students.html#compete">المسابقات</a>
-            <a href="quizzes.html">الكويزات</a>
-            <a href="resources.html">المذكرات</a>
-            <a href="videos.html">الفيديوهات</a>
-          </div>
-        </div>
-      </div>
-      <a href="about.html">عن القسم</a>
-      <a href="contact.html">تواصل</a>
-    </nav>
-    <a class="btn-cta" href="initiative.html">سجّل في المبادرة</a>
-    <a class="qr-mini" href="https://www.facebook.com/tdc.dikirnis" target="_blank" rel="noopener" aria-label="صفحة القسم على فيسبوك — امسح الكود">
-      <img src="qr-page.png" alt="كود QR لصفحة القسم على فيسبوك" width="42" height="42" loading="lazy">
-      <span class="qm-t"><b>تابع صفحة القسم</b><i>امسح الكود</i></span>
+    <a class="qrcard" href="https://www.facebook.com/tdc.dikirnis" target="_blank" rel="noopener" aria-label="صفحة القسم على فيسبوك — امسح الكود">
+      <img src="qr-page.png" alt="كود QR لصفحة القسم على فيسبوك" width="104" height="104" loading="lazy">
+      <span class="qct"><b>تابع صفحة القسم</b><i>امسح الكود</i></span>
     </a>
     <div class="burger" onclick="document.getElementById('mnav').classList.toggle('open')">القائمة</div>
   </div>
@@ -60,6 +40,32 @@
     </div>
     <a href="about.html">عن القسم</a>
     <a href="contact.html">تواصل</a>
+    <a href="https://www.facebook.com/tdc.dikirnis" target="_blank" rel="noopener">تابع صفحة الفيسبوك</a>
+</div>
+<div class="navbar">
+  <div class="wrap">
+        <nav class="main">
+      <a href="index.html">الرئيسية</a>
+      <a href="index.html#gates">البوابات</a>
+      <div class="navdrop">
+        <a href="students.html" class="navdrop-t on">الطالب <svg class="chev" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></a>
+        <div class="navdrop-m">
+          <div class="panel">
+            <a href="catalog.html">الفهرس</a>
+            <a href="initiative.html">المبادرات</a>
+            <a href="students.html#compete">المسابقات</a>
+            <a href="quizzes.html">الكويزات</a>
+            <a href="resources.html">المذكرات</a>
+            <a href="videos.html">الفيديوهات</a>
+          </div>
+        </div>
+      </div>
+      <a href="about.html">عن القسم</a>
+      <a href="contact.html">تواصل</a>
+      <a class="btn-cta" href="initiative.html">سجّل في المبادرة</a>
+      <a class="fbnav" href="https://www.facebook.com/tdc.dikirnis" target="_blank" rel="noopener">تابع صفحة الفيسبوك</a>
+    </nav>
+  </div>
 </div>
 
 <section class="phead">
@@ -83,14 +89,7 @@
     </div>
   </section>
 
-  <div id="gradeEmpty" class="grade-empty">
-    <span class="ge-badge">قريبًا</span>
-    <h4 id="geTitle"></h4>
-    <p>محتوى الاختيار ده قيد الإعداد. المتاح حاليًا على الموقع: الصف الثالث الإعدادي — الترم الأول.</p>
-    <button type="button" class="btn-ghost" id="geGo">افتح محتوى الثالث الإعدادي</button>
-  </div>
-
-  <div id="gradeContent">
+  <div id="fixedTop">
   <section class="section" style="padding-top:34px">
     <div class="idx-banner">
       <div class="t">فهرس المحتوى<span>كل الكويزات والمذكرات والفيديوهات ومسارات المبادرة في صفحة واحدة — ببحث وفلتر.</span></div>
@@ -110,17 +109,17 @@
         <p>مسابقات القسم والوزارة اللي بيشارك فيها طلاب الإدارة.</p>
         <div class="links"><span class="lnk"><span>افتح</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h5"/></svg></span></div>
       </a>
-      <a class="card hub" href="quizzes.html">
+      <a class="card hub var-card" href="quizzes.html">
         <h4>الكويزات</h4>
         <p>اختبارات تدريبية للمواد الخمسة — بدون تسجيل، والنتيجة فورًا.</p>
         <div class="links"><span class="lnk"><span>افتح</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h5"/></svg></span></div>
       </a>
-      <a class="card hub" href="resources.html">
+      <a class="card hub var-card" href="resources.html">
         <h4>المذكرات</h4>
         <p>مذكرات المراجعة ونماذج الوزارة للمواد الخمسة.</p>
         <div class="links"><span class="lnk"><span>افتح</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h5"/></svg></span></div>
       </a>
-      <a class="card hub" href="videos.html">
+      <a class="card hub var-card" href="videos.html">
         <h4>الفيديوهات</h4>
         <p>فيديوهات شرح الوحدات وفيديوهات المبادرة.</p>
         <div class="links"><span class="lnk"><span>افتح</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h5"/></svg></span></div>
@@ -167,6 +166,16 @@
       </div>
     </div>
   </section>
+  </div>
+
+  <div id="gradeEmpty" class="grade-empty">
+    <span class="ge-badge">قريبًا</span>
+    <h4 id="geTitle"></h4>
+    <p>محتوى الاختيار ده قيد الإعداد. المتاح حاليًا على الموقع: الصف الثالث الإعدادي — الترم الأول.</p>
+    <button type="button" class="btn-ghost" id="geGo">افتح محتوى الثالث الإعدادي</button>
+  </div>
+
+  <div id="gradeContent">
   <section class="section" id="quizzes">
     <div class="shead"><h3>اختبارات استرشادية</h3><p>٥ مواد — بدون تسجيل، والنتيجة تظهر فورًا</p></div>
     <div class="cards">
@@ -268,9 +277,12 @@ function buildSels(){
 }
 function renderPick(){
   buildSels();
-  var content=document.getElementById('gradeContent'), empty=document.getElementById('gradeEmpty');
-  if(hasContent()){content.style.display='';empty.style.display='none';}
-  else{content.style.display='none';empty.style.display='block';document.getElementById('geTitle').textContent=sel.st+' — '+sel.gr+' — '+sel.tr;}
+  var has=hasContent(), empty=document.getElementById('gradeEmpty');
+  document.querySelectorAll('.var-card').forEach(function(el){el.style.display=has?'':'none';});
+  var qz=document.getElementById('quizzes');
+  if(qz)qz.style.display=has?'':'none';
+  if(has){empty.style.display='none';}
+  else{empty.style.display='block';document.getElementById('geTitle').textContent=sel.st+' — '+sel.gr+' — '+sel.tr;}
 }
 ['stSel','grSel','trSel'].forEach(function(id){
   document.getElementById(id).addEventListener('change',function(e){
