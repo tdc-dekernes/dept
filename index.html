@@ -3,244 +3,93 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>قسم التطوير التكنولوجي — إدارة دكرنس التعليمية</title>
-<meta name="description" content="قسم التطوير التكنولوجي — إدارة دكرنس التعليمية">
-<link rel="icon" href="dept.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<title>مواد مبادرة مليون رخصة دولية — Networking Basics</title>
+<style>
+:root{--navy:#08203C;--navy2:#123A63;--gold:#C8A24A;--gold2:#E8C877;--line:#DDE5ED;--ink:#10263F;--muted:#5A6B7C;--soft:#F1F6FB}
+*{box-sizing:border-box}
+body{margin:0;background:#E9EEF3;color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.7;font-size:16px}
+.wrap{max-width:900px;margin:0 auto;padding:0 14px 40px}
+header{background:linear-gradient(150deg,#08203C,#0B2545 55%,#123A63);color:#fff;padding:22px 0 20px;border-bottom:3px solid var(--gold)}
+.hrow{display:flex;align-items:center;gap:12px}
+.hrow img{width:56px;height:56px;border-radius:50%;background:#fff;padding:2px;box-shadow:0 0 0 2px rgba(200,162,74,.85);flex:0 0 56px}
+h1{font-size:20px;margin:0}
+.sub{font-size:12.5px;color:#BBD6EA;margin-top:4px}
+.lead{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:16px;font-size:14.5px;color:#33475B}
+.quiz{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(150deg,#C8A24A,#E8C877);color:#3A2A05;border-radius:14px;padding:14px 16px;margin-top:14px;text-decoration:none;font-weight:800}
+.quiz span{font-size:14px;font-weight:600;opacity:.85}
+table{width:100%;border-collapse:collapse;margin-top:18px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(16,38,63,.06)}
+th,td{padding:11px 10px;text-align:right;border-bottom:1px solid var(--line);font-size:14px;vertical-align:middle}
+th{background:var(--navy);color:#fff;font-size:12.5px;font-weight:700}
+tr:last-child td{border-bottom:0}
+td.num{font-weight:800;color:var(--navy);width:46px}
+td.en{direction:ltr;text-align:left;font-weight:600;color:var(--navy);font-size:13.5px}
+.links{display:flex;gap:6px;flex-wrap:wrap}
+.links a{display:inline-block;padding:6px 10px;border-radius:9px;text-decoration:none;font-size:12.5px;font-weight:700;border:1px solid var(--line);background:var(--soft);color:var(--navy)}
+.links a.en{border-color:#BFD7EA;background:#EAF3FB}
+.links a:hover{background:#E2ECF6}
+footer{margin-top:22px;text-align:center;font-size:12px;color:#8B9AA8}
+footer b{color:var(--navy)}
+@media(max-width:600px){
+  h1{font-size:17px}
+  th,td{padding:9px 6px}
+  td.en{font-size:12.5px}
+  .links a{padding:5px 8px;font-size:12px}
+}
+</style>
 </head>
 <body>
-
-<div class="topbar"><div class="wrap">
-  <div class="l">
-    <span>وزارة التربية والتعليم والتعليم الفني</span>
-    <span class="dot"></span>
-    <span>مديرية التربية والتعليم بالدقهلية</span>
-  </div>
-  <div class="r">
-    <b>قسم التطوير التكنولوجي</b>
-    <span class="dot"></span>
-    <span>إدارة دكرنس التعليمية</span>
-  </div>
-</div></div>
-
-<header class="site">
-  
+<header>
   <div class="wrap">
-    <a class="brand" href="index.html">
+    <div class="hrow">
       <img src="dept.jpg" alt="شعار قسم التطوير التكنولوجي">
       <div>
-        <h1>قسم التطوير التكنولوجي</h1>
-        <div class="bsub">إدارة دكرنس التعليمية</div>
+        <h1>مواد مبادرة مليون رخصة دولية</h1>
+        <div class="sub">Networking Basics · قسم التطوير التكنولوجي — إدارة دكرنس التعليمية</div>
       </div>
-    </a>
-        <nav class="main">
-      <a href="index.html" class="on">الرئيسية</a>
-      <a href="index.html#gates">البوابات</a>
-      <div class="navdrop">
-        <a href="students.html" class="navdrop-t">الطالب <svg class="chev" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></a>
-        <div class="navdrop-m">
-          <div class="panel">
-            <a href="catalog.html">الفهرس</a>
-            <a href="initiative.html">المبادرات</a>
-            <a href="students.html#compete">المسابقات</a>
-            <a href="quizzes.html">الكويزات</a>
-            <a href="resources.html">المذكرات</a>
-            <a href="videos.html">الفيديوهات</a>
-          </div>
-        </div>
-      </div>
-      <a href="about.html">عن القسم</a>
-      <a href="contact.html">تواصل</a>
-    </nav>
-    <a class="btn-cta" href="initiative.html">سجّل في المبادرة</a>
-    <div class="burger" onclick="document.getElementById('mnav').classList.toggle('open')">القائمة</div>
+    </div>
   </div>
 </header>
-<div class="mnav" id="mnav">
-    <a href="index.html" class="on">الرئيسية</a>
-    <a href="index.html#gates">البوابات</a>
-    <a href="students.html" class="mgroup">الطالب</a>
-    <div class="mgroup-links">
-      <a href="catalog.html">الفهرس</a>
-      <a href="initiative.html">المبادرات</a>
-      <a href="students.html#compete">المسابقات</a>
-      <a href="quizzes.html">الكويزات</a>
-      <a href="resources.html">المذكرات</a>
-      <a href="videos.html">الفيديوهات</a>
-    </div>
-    <a href="about.html">عن القسم</a>
-    <a href="contact.html">تواصل</a>
-</div>
-
-
-<section class="hero">
-  <div class="wrap">
-    <div class="hero-logo"><img src="dept.jpg" alt="شعار قسم التطوير التكنولوجي"></div>
-    <div class="hcopy">
-      <h2>قسم التطوير التكنولوجي<br>إدارة دكرنس التعليمية</h2>
-      <p class="lead">الموقع الرسمي للقسم. لكل مستخدم صفحته: الطالب، المعلم، مسؤول القاعات، وولي الأمر — وكل صفحة فيها الملفات والأدوات الخاصة بيها.</p>
-      <div class="actions">
-        <a class="btn-gold" href="students.html">دليل الطالب</a>
-        <a class="btn-ghost" href="teachers.html">صفحة المعلم</a>
-      </div>
-    </div>
+<main class="wrap">
+  <div class="lead">
+    كل مواد الموديولات ١-١٧ في مكان واحد: لكل موديول <b>مذكرة مراجعة بالعربي</b> و<b>بنك أسئلة بالعربي</b> و<b>بنك أسئلة بالإنجليزي</b>.
+    الملفات PDF بتفتح على الموبايل والكمبيوتر، ومحتواها من كورس Networking Basics.
+  </div>
+  <a class="quiz" href="steps.html" style="background:linear-gradient(150deg,#08203C,#123A63);color:#fff">خطوات التسجيل والامتحان — خطوة بخطوة <span style="color:#BBD6EA">فورم المديرية · الأكاديمية · الامتحان</span></a>
+  <a class="quiz" href="videos.html" style="background:#fff;color:#08203C;border:1px solid var(--line)">فيديوهات المبادرة والكويز <span style="color:#5A6B7C">التسجيل الكامل · ترويجي · شرح · تيزر</span></a>
+  <a class="quiz" href="quiz.html">اختبار تدريبي تفاعلي — الموديول الأول <span>٤٠ سؤال عشوائي من ١٠٠ · نسبة النجاح ٧٠٪</span></a>
+  <a class="quiz" href="quiz2.html">اختبار تدريبي تفاعلي — الموديول الثاني <span>٤٠ سؤال عشوائي من ١٠٠ · نسبة النجاح ٧٠٪</span></a>
+  <table>
+    <thead><tr><th>#</th><th>الموديول</th><th>الملفات</th></tr></thead>
+    <tbody>
+      <tr><td class="num">١</td><td class="en">Communication in a Connected World</td><td><div class="links"><a href="module01-review-ar.pdf">مذكرة عربي</a><a href="module01-bank-ar.pdf">بنك عربي</a><a class="en" href="module01-bank-en.pdf">Question Bank (EN)</a></div></td></tr>
+      <tr><td class="num">٢</td><td class="en">Network Components, Types, and Connections</td><td><div class="links"><a href="module02-review-ar.pdf">مذكرة عربي</a><a href="module02-bank-ar.pdf">بنك عربي</a><a class="en" href="module02-bank-en.pdf">Question Bank (EN)</a></div></td></tr>
+      <tr><td class="num">٣</td><td class="en">Wireless and Mobile Networks</td><td><div class="links"><a href="module03-review-ar.pdf">مذكرة عربي</a><a href="module03-bank-ar.pdf">بنك عربي</a><a class="en" href="module03-bank-en.pdf">Question Bank (EN)</a></div></td></tr>
+      <tr><td class="num">٤</td><td class="en">Build a Home Network</td><td><div class="links"><a href="module04-review-ar.pdf">مذكرة عربي</a><a href="module04-bank-ar.pdf">بنك عربي</a><a class="en" href="module04-bank-en.pdf">Question Bank (EN)</a></div></td></tr>
+      <tr><td class="num">٥</td><td class="en">Communication Principles</td><td><div class="links"><a href="module05-review-ar.pdf">مذكرة عربي</a><a href="module05-bank-ar.pdf">بنك عربي</a><a class="en" href="module05-bank-en.pdf">Question Bank (EN)</a></div></td></tr>
+      <tr><td class="num">٦</td><td class="en">Network Media</td><td><div class="links"><a href="module06-review-ar.pdf">مذكرة عربي</a><a href="module06-bank-ar.pdf">بنك عربي</a><a class="en" href="module06-bank-en.pdf">Question Bank (EN)</a></div></td></tr>
+      <tr><td class="num">٧</td><td class="en">The Access Layer</td><td><div class="links"><a href="module07-review-ar.pdf">مذكرة عربي</a><a href="module07-bank-ar.pdf">بنك عربي</a><a class="en" href="module07-bank-en.pdf">Question Bank (EN)</a></div></td></tr>
+      <tr><td class="num">٨</td><td class="en">The Internet Protocol</td><td><div class="links"><a href="module08-review-ar.pdf">مذكرة عربي</a><a href="module08-bank-ar.pdf">بنك عربي</a><a class="en" href="module08-bank-en.pdf">Question Bank (EN)</a></div></td></tr>
+      <tr><td class="num">٩</td><td class="en">IPv4 and Network Segmentation</td><td><div class="links"><a href="module09-review-ar.pdf">مذكرة عربي</a><a href="module09-bank-ar.pdf">بنك عربي</a><a class="en" href="module09-bank-en.pdf">Question Bank (EN)</a></div></td></tr>
+      <tr><td class="num">١٠</td><td class="en">IPv6 Addressing Formats and Rules</td><td><div class="links"><a href="module10-review-ar.pdf">مذكرة عربي</a><a href="module10-bank-ar.pdf">بنك عربي</a><a class="en" href="module10-bank-en.pdf">Question Bank (EN)</a></div></td></tr>
+      <tr><td class="num">١١</td><td class="en">Dynamic Addressing with DHCP</td><td><div class="links"><a href="module11-review-ar.pdf">مذكرة عربي</a><a href="module11-bank-ar.pdf">بنك عربي</a><a class="en" href="module11-bank-en.pdf">Question Bank (EN)</a></div></td></tr>
+      <tr><td class="num">١٢</td><td class="en">Gateways to Other Networks</td><td><div class="links"><a href="module12-review-ar.pdf">مذكرة عربي</a><a href="module12-bank-ar.pdf">بنك عربي</a><a class="en" href="module12-bank-en.pdf">Question Bank (EN)</a></div></td></tr>
+      <tr><td class="num">١٣</td><td class="en">The ARP Process</td><td><div class="links"><a href="module13-review-ar.pdf">مذكرة عربي</a><a href="module13-bank-ar.pdf">بنك عربي</a><a class="en" href="module13-bank-en.pdf">Question Bank (EN)</a></div></td></tr>
+      <tr><td class="num">١٤</td><td class="en">Routing Between Networks</td><td><div class="links"><a href="module14-review-ar.pdf">مذكرة عربي</a><a href="module14-bank-ar.pdf">بنك عربي</a><a class="en" href="module14-bank-en.pdf">Question Bank (EN)</a></div></td></tr>
+      <tr><td class="num">١٥</td><td class="en">TCP and UDP</td><td><div class="links"><a href="module15-review-ar.pdf">مذكرة عربي</a><a href="module15-bank-ar.pdf">بنك عربي</a><a class="en" href="module15-bank-en.pdf">Question Bank (EN)</a></div></td></tr>
+      <tr><td class="num">١٦</td><td class="en">Application Layer Services</td><td><div class="links"><a href="module16-review-ar.pdf">مذكرة عربي</a><a href="module16-bank-ar.pdf">بنك عربي</a><a class="en" href="module16-bank-en.pdf">Question Bank (EN)</a></div></td></tr>
+      <tr><td class="num">١٧</td><td class="en">Network Testing Utilities</td><td><div class="links"><a href="module17-review-ar.pdf">مذكرة عربي</a><a href="module17-bank-ar.pdf">بنك عربي</a><a class="en" href="module17-bank-en.pdf">Question Bank (EN)</a></div></td></tr>
+    </tbody>
+  </table>
+  <footer>مادة تدريبية للطلاب · <b>قسم التطوير التكنولوجي — إدارة دكرنس التعليمية</b> · مبادرة مليون رخصة دولية · Networking Basics</footer>
+</main>
+<section style="margin-top:44px;background:#12304F;padding:26px 16px;font-family:Cairo,system-ui,sans-serif">
+  <div style="max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap">
+    <div style="color:#C3D0DB;font-size:13px;font-weight:700;line-height:1.9">قسم التطوير التكنولوجي — إدارة دكرنس التعليمية<br><span style="color:#8FA0AE;font-weight:600;font-size:12px">تابعنا على فيسبوك</span></div>
+    <a href="https://www.facebook.com/tdc.dikirnis" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:14px;text-decoration:none">
+      <img src="qr-page.png" alt="كود QR لصفحة قسم التطوير التكنولوجي على فيسبوك" width="104" height="104" style="background:#fff;border-radius:9px;padding:6px;display:block;flex:0 0 auto">
+      <span style="color:#fff;font-size:13px;font-weight:800;line-height:1.7">امسح الكود لمتابعة صفحة القسم</span>
+    </a>
   </div>
 </section>
-
-<div class="wrap">
-  <section class="section" id="gates">
-    <div class="shead">
-      <h3>بوابات الموقع</h3>
-      <p>أربع صفحات مستقلة حسب نوع المستخدم.</p>
-    </div>
-    <div class="gws">
-      <a class="gw g-stu" href="students.html">
-        <div class="head">
-          <div class="ic"></div>
-          <div class="ht"><h4>بوابة الطالب</h4><span class="cnt2">٤ عناصر</span></div>
-        </div>
-        <ul><li><svg class="" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>مسابقات</li><li><svg class="" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>أنشطة</li><li><svg class="" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>تعليم إلكتروني</li><li><svg class="" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>اختبارات استرشادية</li></ul>
-        <span class="go">دليل الطالب <svg class="" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></span>
-      </a>
-      <a class="gw g-tea" href="teachers.html">
-        <div class="head">
-          <div class="ic"></div>
-          <div class="ht"><h4>بوابة المعلم</h4><span class="cnt2">٤ عناصر</span></div>
-        </div>
-        <ul><li><svg class="" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>فيديو طباعة صحيفة الحالة</li><li><svg class="" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>فيديو تفعيل البريد</li><li><svg class="" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>بنوك الأسئلة ونماذج الامتحانات</li><li><svg class="" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>دليل المبادرة</li></ul>
-        <span class="go">صفحة المعلم <svg class="" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></span>
-      </a>
-      <a class="gw g-hall" href="halls.html">
-        <div class="head">
-          <div class="ic"></div>
-          <div class="ht"><h4>بوابة مسؤول القاعات</h4><span class="cnt2">عنصران</span></div>
-        </div>
-        <ul><li><svg class="" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>تعليمات القسم</li><li><svg class="" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>الصلاحيات الفنية</li></ul>
-        <span class="go">صفحة مسؤول القاعات <svg class="" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></span>
-      </a>
-      <a class="gw g-par ghost" href="parents.html">
-        <div class="head">
-          <div class="ic"></div>
-          <div class="ht"><h4>بوابة ولي الأمر</h4><span class="cnt2">قيد التحديد</span></div>
-        </div>
-        <div class="pending"><span>عناصر البوابة تُضاف بعد ما تحددها: متابعة الطالب، الأنشطة، أو التواصل مع القسم.</span></div>
-        <span class="go">صفحة ولي الأمر <svg class="" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></span>
-      </a>
-    </div>
-
-    <div class="news">
-      <div class="tag"> آخر الأخبار</div>
-      <div class="items">
-        <span><span class="new">جديد</span>الكويزات التفاعلية للمواد الخمسة متاحة الآن — بدون تسجيل</span>
-        <span class="sep"></span>
-        <span>مبادرة مليون رخصة دولية: خطوات التسجيل والمواد التعليمية متاحة</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="shead">
-      <h3>المواد الدراسية</h3>
-      <p>الصف الثالث الإعدادي — الترم الأول</p>
-    </div>
-    <div class="subs">
-      <a class="sub s-ar" href="quizzes.html">
-        <div class="ic"></div>
-        <h4>اللغة العربية</h4>
-        <div class="cnt">٢٠٩ أسئلة</div>
-        <div class="kind">مذكرة مراجعة + كويز تفاعلي</div>
-        <div class="open">صفحة المادة <svg class="" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></div>
-      </a><a class="sub s-en" href="quizzes.html">
-        <div class="ic"></div>
-        <h4>اللغة الإنجليزية</h4>
-        <div class="cnt">٢٦٣ سؤالًا</div>
-        <div class="kind">مذكرة مراجعة + كويز تفاعلي</div>
-        <div class="open">صفحة المادة <svg class="" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></div>
-      </a><a class="sub s-sc" href="quizzes.html">
-        <div class="ic"></div>
-        <h4>العلوم</h4>
-        <div class="cnt">١٩٨ سؤالًا</div>
-        <div class="kind">مذكرة مراجعة + كويز تفاعلي</div>
-        <div class="open">صفحة المادة <svg class="" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></div>
-      </a><a class="sub s-so" href="quizzes.html">
-        <div class="ic"></div>
-        <h4>الدراسات الاجتماعية</h4>
-        <div class="cnt">٢٠٠ سؤال</div>
-        <div class="kind">مذكرة مراجعة + كويز تفاعلي</div>
-        <div class="open">صفحة المادة <svg class="" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></div>
-      </a><a class="sub s-ma" href="quizzes.html">
-        <div class="ic"></div>
-        <h4>الرياضيات</h4>
-        <div class="cnt">١٩١ سؤالًا</div>
-        <div class="kind">كويز تفاعلي</div>
-        <div class="open">صفحة المادة <svg class="" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></div>
-      </a>
-    </div>
-
-    <div class="note">
-      <span>الملفات والفيديوهات على درايف القسم، والكويزات والملفات متاحة بدون تسجيل.</span>
-    </div>
-  </section>
-</div>
-
-
-<footer class="site">
-  
-  <div class="wrap">
-    <div class="fgrid">
-      <div class="fabout">
-        <div class="fbrand">
-          <img src="dept.jpg" alt="شعار القسم">
-          <div><b>قسم التطوير التكنولوجي</b><span>إدارة دكرنس التعليمية</span></div>
-        </div>
-        <p>القسم مسؤول عن دعم العملية التعليمية بالتكنولوجيا: تدريب المعلمين، مبادرات الرخصة الدولية، وإنتاج المواد الرقمية للطلاب.</p>
-        <div class="chief">رئيس القسم: أ. أحمد شحاته</div>
-      </div>
-      <div class="fcol">
-        <h5>روابط سريعة</h5>
-        <a href="index.html">الرئيسية</a>
-        <a href="about.html">عن القسم</a>
-        <a href="initiative.html">مبادرة مليون رخصة</a>
-        <a href="quizzes.html">الكويزات</a>
-      </div>
-      <div class="fcol">
-        <h5>البوابات</h5>
-        <a href="students.html">بوابة الطالب</a>
-        <a href="teachers.html">بوابة المعلم</a>
-        <a href="halls.html">بوابة مسؤول القاعات</a>
-        <a href="parents.html">بوابة ولي الأمر</a>
-      </div>
-      <div class="fcol">
-        <h5>تواصل معنا</h5>
-        <div class="row"><span>صفحة القسم على فيسبوك</span></div>
-        <div class="row"><span>واتساب القسم</span></div>
-        <div class="row"><span>البريد الرسمي للقسم</span></div>
-      </div>
-          <div class="fcol fq">
-        <h5>تابعنا</h5>
-        <a class="qr" href="https://www.facebook.com/tdc.dikirnis" target="_blank" rel="noopener" aria-label="صفحة القسم على فيسبوك">
-          <img src="qr-page.png" alt="كود QR لصفحة قسم التطوير التكنولوجي على فيسبوك" width="132" height="132" loading="lazy">
-        </a>
-        <div class="qrt">امسح الكود لمتابعة صفحة القسم</div>
-      </div>
-</div>
-    <div class="fbar">
-      <span>© ٢٠٢٦ <b>قسم التطوير التكنولوجي</b> — إدارة دكرنس التعليمية</span>
-      <span>مديرية التربية والتعليم بالدقهلية · وزارة التربية والتعليم والتعليم الفني</span>
-    </div>
-  </div>
-</footer>
-
-<script>
-document.querySelectorAll('a[href^="#"]').forEach(function(a){
-  a.addEventListener('click',function(e){
-    var t=document.querySelector(a.getAttribute('href'));
-    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});document.getElementById('mnav').classList.remove('open');}
-  });
-});
-</script>
 </body>
 </html>

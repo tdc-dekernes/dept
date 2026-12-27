@@ -16,8 +16,6 @@
 <div class="topbar"><div class="wrap">
   <div class="l">
     <span>وزارة التربية والتعليم والتعليم الفني</span>
-    <span class="dot"></span>
-    <span>مديرية التربية والتعليم بالدقهلية</span>
   </div>
   <div class="r">
     <b>قسم التطوير التكنولوجي</b>
@@ -32,8 +30,7 @@
     <a class="brand" href="index.html">
       <img src="dept.jpg" alt="شعار قسم التطوير التكنولوجي">
       <div>
-        <h1>قسم التطوير التكنولوجي</h1>
-        <div class="bsub">إدارة دكرنس التعليمية</div>
+        <h1>قسم التطوير التكنولوجي - إدارة دكرنس التعليمية</h1>
       </div>
     </a>
         <nav class="main">
@@ -87,6 +84,34 @@
   </div>
 </section>
 <div class="wrap">
+  <section class="section" id="pick">
+    <div class="shead"><h3>اختار المرحلة والصف</h3><p>خطوتين: المرحلة الأول، وبعدها الصف</p></div>
+    <div class="pick">
+      <div class="pick-step">
+        <span class="pick-n">١</span>
+        <div class="pick-body">
+          <div class="pick-t">المرحلة</div>
+          <div class="chips" id="stageChips"></div>
+        </div>
+      </div>
+      <div class="pick-step">
+        <span class="pick-n">٢</span>
+        <div class="pick-body">
+          <div class="pick-t">الصف</div>
+          <div class="chips" id="gradeChips"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="gradeEmpty" class="grade-empty">
+    <span class="ge-badge">قريبًا</span>
+    <h4 id="geTitle"></h4>
+    <p>محتوى الصف ده قيد الإعداد. المتاح حاليًا على الموقع: الصف الثالث الإعدادي — الترم الأول.</p>
+    <button type="button" class="btn-ghost" id="geGo">افتح محتوى الثالث الإعدادي</button>
+  </div>
+
+  <div id="gradeContent">
   <section class="section" style="padding-top:34px">
     <div class="idx-banner">
       <div class="t">فهرس المحتوى<span>كل الكويزات والمذكرات والفيديوهات ومسارات المبادرة في صفحة واحدة — ببحث وفلتر.</span></div>
@@ -194,6 +219,7 @@
       </div>
     </div>
   </section>
+  </div>
 </div>
 
 <footer class="site">
@@ -238,7 +264,7 @@
 </div>
     <div class="fbar">
       <span>© ٢٠٢٦ <b>قسم التطوير التكنولوجي</b> — إدارة دكرنس التعليمية</span>
-      <span>مديرية التربية والتعليم بالدقهلية · وزارة التربية والتعليم والتعليم الفني</span>
+      <span>وزارة التربية والتعليم والتعليم الفني</span>
     </div>
   </div>
 </footer>
@@ -250,6 +276,34 @@ document.querySelectorAll('a[href^="#"]').forEach(function(a){
     if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});document.getElementById('mnav').classList.remove('open');}
   });
 });
+</script>
+
+<script>
+var STAGES=[{k:'إعدادي',g:['الأول','الثاني','الثالث']},{k:'ابتدائي',g:['الأول','الثاني','الثالث','الرابع','الخامس','السادس']},{k:'ثانوي',g:['الأول','الثاني','الثالث']}];
+var sel={stage:'إعدادي',grade:'الثالث'};
+function hasContent(){return sel.stage==='إعدادي'&&sel.grade==='الثالث';}
+function renderPick(){
+  var sc=document.getElementById('stageChips');
+  sc.innerHTML=STAGES.map(function(o){return '<button type="button" class="chip'+(o.k===sel.stage?' on':'')+'" data-stage="'+o.k+'">'+o.k+'</button>';}).join('');
+  var grades=STAGES.filter(function(o){return o.k===sel.stage;})[0].g;
+  var gc=document.getElementById('gradeChips');
+  gc.innerHTML=grades.map(function(g){
+    var soon=!(sel.stage==='إعدادي'&&g==='الثالث');
+    return '<button type="button" class="chip'+(g===sel.grade?' on':'')+'" data-grade="'+g+'">'+g+(soon?' <span class="chip-soon">قريبًا</span>':'')+'</button>';
+  }).join('');
+  sc.querySelectorAll('[data-stage]').forEach(function(b){b.addEventListener('click',function(){
+    sel.stage=b.dataset.stage;
+    var gs=STAGES.filter(function(o){return o.k===sel.stage;})[0].g;
+    if(gs.indexOf(sel.grade)===-1)sel.grade=gs[0];
+    renderPick();
+  });});
+  gc.querySelectorAll('[data-grade]').forEach(function(b){b.addEventListener('click',function(){sel.grade=b.dataset.grade;renderPick();});});
+  var content=document.getElementById('gradeContent'), empty=document.getElementById('gradeEmpty');
+  if(hasContent()){content.style.display='';empty.style.display='none';}
+  else{content.style.display='none';empty.style.display='block';document.getElementById('geTitle').textContent=sel.stage+' — '+sel.grade;}
+}
+document.getElementById('geGo').addEventListener('click',function(){sel.stage='إعدادي';sel.grade='الثالث';renderPick();window.scrollTo({top:0,behavior:'smooth'});});
+renderPick();
 </script>
 </body>
 </html>
